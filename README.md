@@ -19,11 +19,14 @@ Companion project: [ai-fall-detection-prototype](https://github.com/Ramandeep-AI
 the internet to this platform on AWS, raises an alert on the live dashboard
 within seconds, and is acknowledged by the caregiver workflow.
 
-**Try it live:** [dashboard](http://13.135.223.53:8501) · [API docs](http://13.135.223.53:8000/docs).
-The demo is served over plain HTTP with synthetic, read-only data — browsers
-will flag it "Not Secure", which is expected for a public demo carrying no
-credentials or personal data. In production, TLS would terminate at a reverse
-proxy (Caddy/Nginx + Let's Encrypt) behind a domain.
+**Live deployment status:** the AWS deployment (EC2 + RDS, Docker Compose,
+Elastic IP) ran publicly from July to October 2026 on synthetic, read-only
+data and is currently paused. The recording above shows it running end to
+end. The full stack is reproducible locally with `docker compose up` (see
+Getting started), and redeploys to AWS unchanged. When it was public it was
+served over plain HTTP, which browsers flag as "Not Secure"; in production,
+TLS would terminate at a reverse proxy (Caddy/Nginx + Let's Encrypt) behind
+a domain.
 
 ## Architecture
 
@@ -46,7 +49,7 @@ acknowledgement, push notifications).
 | Tests & CI | pytest (in-memory DB) + GitHub Actions on every push | ✅ 23 tests |
 | Dashboard | Streamlit + Plotly: metrics, filterable events, analytics, device health, alert management | ✅ |
 | Alerts | Automatic on high-confidence falls; console, email and mobile push channels, acknowledge workflow | ✅ |
-| Deployment | AWS EC2 + RDS (private), Docker Compose, Elastic IP | ✅ live |
+| Deployment | AWS EC2 + RDS (private), Docker Compose, Elastic IP | ✅ ran Jul to Oct 2026, currently paused |
 | Security | API-key auth on writes, HTML-escaped rendering, non-root containers | ✅ |
 
 ## Getting started
